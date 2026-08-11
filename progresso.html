@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block titulo %}Progresso{% endblock %}
+
+{% block conteudo %}
+<h3 class="mb-4"><i class="bi bi-bar-chart-fill"></i> Dashboard de Progresso</h3>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-center">Tarefas por Status (Barras)</h5>
+                <canvas id="graficoBarras"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-center">Tarefas por Status (Pizza)</h5>
+                <canvas id="graficoPizza"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard_chart.js') }}"></script>
+{% endblock %}

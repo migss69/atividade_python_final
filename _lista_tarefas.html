@@ -1,0 +1,35 @@
+{% if tarefas|length == 0 %}
+    <p class="text-muted">Nenhuma tarefa cadastrada ainda. Clique em "Nova tarefa" para começar!</p>
+{% else %}
+    {% for tarefa in tarefas %}
+        <div class="col-md-4">
+            <div class="card card-tarefa status-{{ tarefa.status }} h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ tarefa.titulo }}</h5>
+                    <p class="card-text">{{ tarefa.descricao or 'Sem descrição.' }}</p>
+                    <span class="badge status-badge-{{ tarefa.status }} mb-2">
+                        {{ tarefa.status }}
+                    </span>
+                    <div class="d-flex gap-2 mt-2">
+                        {% if tarefa.status != 'concluida' %}
+                        <form method="POST" action="{{ url_for('concluir', tarefa_id=tarefa.id) }}">
+                            <button class="btn btn-sm btn-success" title="Concluir">
+                                <i class="bi bi-check-lg"></i>
+                            </button>
+                        </form>
+                        {% endif %}
+                        <a href="{{ url_for('editar', tarefa_id=tarefa.id) }}" class="btn btn-sm btn-warning" title="Editar">
+                            <i class="bi bi-pencil-fill"></i>
+                        </a>
+                        <form method="POST" action="{{ url_for('excluir', tarefa_id=tarefa.id) }}"
+                              onsubmit="return confirm('Tem certeza que deseja excluir esta tarefa?');">
+                            <button class="btn btn-sm btn-danger" title="Excluir">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% endif %}
